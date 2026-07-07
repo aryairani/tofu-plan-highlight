@@ -6,6 +6,7 @@
   "publisher": "aryairani",
   "license": "MIT",
   "author": "Arya Irani",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.60.0"
   },
