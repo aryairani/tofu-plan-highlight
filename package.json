@@ -1,0 +1,62 @@
+{
+  "name": "tofu-plan-highlight",
+  "displayName": "OpenTofu / Terraform Plan Highlight",
+  "description": "Syntax highlighting, folding, and registry doc links for `tofu plan` / `terraform plan` text output.",
+  "version": "0.1.0",
+  "publisher": "aryairani",
+  "license": "MIT",
+  "author": "Arya Irani",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "opentofu",
+    "terraform",
+    "tofu",
+    "plan",
+    "hcl",
+    "iac",
+    "infrastructure",
+    "folding"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aryairani/tofu-plan-highlight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aryairani/tofu-plan-highlight/issues"
+  },
+  "homepage": "https://github.com/aryairani/tofu-plan-highlight#readme",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:tofu-plan"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "tofu-plan",
+        "aliases": [
+          "OpenTofu Plan",
+          "Terraform Plan",
+          "tofu-plan"
+        ],
+        "filenamePatterns": [
+          "**/*.tfplan.txt",
+          "**/tfplan*.txt",
+          "**/tofu-plan*.txt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tofu-plan",
+        "scopeName": "source.tofu-plan",
+        "path": "./syntaxes/tofu-plan.tmLanguage.json"
+      }
+    ]
+  }
+}

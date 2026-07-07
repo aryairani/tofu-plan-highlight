@@ -1,0 +1,181 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "OpenTofu Plan",
+  "scopeName": "source.tofu-plan",
+  "patterns": [
+    { "include": "#plan-summary" },
+    { "include": "#resource-headers" },
+    { "include": "#change-markers" },
+    { "include": "#comments" },
+    { "include": "#resource-decl" },
+    { "include": "#block-open" },
+    { "include": "#attribute-key" },
+    { "include": "#arrow" },
+    { "include": "#functions" },
+    { "include": "#special-values" },
+    { "include": "#strings" },
+    { "include": "#constants" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "plan-summary": {
+      "patterns": [
+        {
+          "match": "^(Plan:)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.other.plan-summary.tofu-plan" },
+            "2": { "name": "markup.bold.plan-summary.tofu-plan" }
+          }
+        },
+        {
+          "match": "^(Apply complete!.*)$",
+          "name": "markup.heading.tofu-plan"
+        },
+        {
+          "match": "^(No changes\\.|Changes to Outputs:).*$",
+          "name": "markup.heading.tofu-plan"
+        }
+      ]
+    },
+    "resource-headers": {
+      "patterns": [
+        {
+          "match": "^(\\s*)(#)\\s+(.+?)\\s+(will be imported)\\s*$",
+          "captures": {
+            "2": { "name": "punctuation.definition.comment.tofu-plan" },
+            "3": { "name": "entity.name.type.resource-address.tofu-plan" },
+            "4": { "name": "keyword.control.import.tofu-plan" }
+          }
+        },
+        {
+          "match": "^(\\s*)(#)\\s+(.+?)\\s+(will be created)\\s*$",
+          "captures": {
+            "2": { "name": "punctuation.definition.comment.tofu-plan" },
+            "3": { "name": "entity.name.type.resource-address.tofu-plan" },
+            "4": { "name": "markup.inserted.action.tofu-plan" }
+          }
+        },
+        {
+          "match": "^(\\s*)(#)\\s+(.+?)\\s+(will be (?:destroyed|replaced)|must be replaced)\\s*$",
+          "captures": {
+            "2": { "name": "punctuation.definition.comment.tofu-plan" },
+            "3": { "name": "entity.name.type.resource-address.tofu-plan" },
+            "4": { "name": "markup.deleted.action.tofu-plan" }
+          }
+        },
+        {
+          "match": "^(\\s*)(#)\\s+(.+?)\\s+(will be updated in-place)\\s*$",
+          "captures": {
+            "2": { "name": "punctuation.definition.comment.tofu-plan" },
+            "3": { "name": "entity.name.type.resource-address.tofu-plan" },
+            "4": { "name": "markup.changed.action.tofu-plan" }
+          }
+        },
+        {
+          "match": "^(\\s*)(#)\\s+(.+?)\\s+(will be read during apply.*)$",
+          "captures": {
+            "2": { "name": "punctuation.definition.comment.tofu-plan" },
+            "3": { "name": "entity.name.type.resource-address.tofu-plan" },
+            "4": { "name": "comment.line.tofu-plan" }
+          }
+        }
+      ]
+    },
+    "change-markers": {
+      "patterns": [
+        { "match": "^\\s*-/\\+(?=\\s)", "name": "markup.deleted.marker.tofu-plan" },
+        { "match": "^\\s*\\+/-(?=\\s)", "name": "markup.inserted.marker.tofu-plan" },
+        { "match": "^\\s*<=(?=\\s)", "name": "markup.changed.marker.tofu-plan" },
+        { "match": "^\\s*\\+(?=\\s)", "name": "markup.inserted.marker.tofu-plan" },
+        { "match": "^\\s*-(?=\\s)", "name": "markup.deleted.marker.tofu-plan" },
+        { "match": "^\\s*~(?=\\s)", "name": "markup.changed.marker.tofu-plan" }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "match": "^\\s*#.*$",
+          "name": "comment.line.number-sign.tofu-plan"
+        }
+      ]
+    },
+    "resource-decl": {
+      "patterns": [
+        {
+          "match": "\\b(resource|data|module|provider)\\b\\s+(\"[^\"]*\")(?:\\s+(\"[^\"]*\"))?",
+          "captures": {
+            "1": { "name": "storage.type.tofu-plan" },
+            "2": { "name": "entity.name.type.tofu-plan" },
+            "3": { "name": "variable.other.resource-name.tofu-plan" }
+          }
+        }
+      ]
+    },
+    "block-open": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.\"-])([A-Za-z_][\\w.-]*)\\s*(\\{)\\s*$",
+          "captures": {
+            "1": { "name": "entity.name.section.block.tofu-plan" },
+            "2": { "name": "punctuation.section.block.begin.tofu-plan" }
+          }
+        }
+      ]
+    },
+    "attribute-key": {
+      "patterns": [
+        {
+          "match": "(\"[^\"]*\"|[A-Za-z_][\\w.-]*)(\\s*)(=)(?!=)",
+          "captures": {
+            "1": { "name": "variable.other.property.tofu-plan" },
+            "3": { "name": "keyword.operator.assignment.tofu-plan" }
+          }
+        }
+      ]
+    },
+    "arrow": {
+      "patterns": [
+        { "match": "->", "name": "keyword.operator.arrow.tofu-plan" }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b([a-z_][a-z0-9_]*)\\s*(?=\\()",
+          "name": "support.function.tofu-plan"
+        }
+      ]
+    },
+    "special-values": {
+      "patterns": [
+        {
+          "match": "\\((?:known after apply|sensitive value|sensitive|forces replacement|forces new resource)\\)",
+          "name": "comment.block.special.tofu-plan"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.tofu-plan",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.tofu-plan", "match": "\\\\." },
+            { "name": "variable.other.interpolation.tofu-plan", "match": "\\$\\{[^}]*\\}" }
+          ]
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "match": "\\b(true|false|null)\\b", "name": "constant.language.tofu-plan" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "match": "(?<![\\w.])-?\\d[\\d_]*(\\.\\d+)?\\b", "name": "constant.numeric.tofu-plan" }
+      ]
+    }
+  }
+}
